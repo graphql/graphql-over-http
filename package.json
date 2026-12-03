@@ -22,7 +22,7 @@
     "nodemon": "^3.1.14",
     "prettier": "^2.8.8",
     "spec-md": "^3.1.0",
-    "wgutils": "^2.1.2"
+    "wgutils": "^2.3.2"
   },
   "prettier": {
     "proseWrap": "always",
