@@ -27,5 +27,6 @@
   "prettier": {
     "proseWrap": "always",
     "trailingComma": "none"
-  }
+  },
+  "packageManager": "yarn@4.19.0"
 }

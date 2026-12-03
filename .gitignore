@@ -35,6 +35,13 @@ build/Release
 # Dependency directories
 node_modules/
 jspm_packages/
+.yarn/*
+!.yarn/releases
+!.yarn/releases/*
+!.yarn/plugins
+!.yarn/plugins/*
+!.yarn/patches
+!.yarn/patches/*
 
 # Typescript v1 declaration files
 typings/
@@ -69,4 +76,3 @@ npm-debug.log
 /build
 /public
 /gh-pages
-yarn.lock
