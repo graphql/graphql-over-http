@@ -638,9 +638,8 @@ SHOULD return a status code of `422` (Unprocessable Content).
 
 **Field errors encountered during execution**
 
-If the operation is executed and no _GraphQL request error_ is raised, then the
-server SHOULD respond with a status code of `200 OK`. This is the case even if a
-_GraphQL execution error_ is raised during
+If execution produces both {data} and {errors}, the server SHOULD use `294` for
+the result, including when a _GraphQL execution error_ is raised during
 [GraphQL's ExecuteQuery()](<https://spec.graphql.org/draft/#ExecuteQuery()>) or
 [GraphQL's ExecuteMutation()](<https://spec.graphql.org/draft/#ExecuteMutation()>).
 
