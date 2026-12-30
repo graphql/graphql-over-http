@@ -151,7 +151,8 @@ https://example.com/product/graphql
 
 ## Persisted operation endpoints
 
-Each _persisted operation_ has a URL of the form
+:: A _persisted operation endpoint_ is the endpoint at which a _persisted
+operaiton_ may be executed. It has a URL of the form
 `<baseEndpoint>/operation/{documentId}/{operationName}`. For example, if the
 base endpoint is `https://example.com/product/graphql`, the operation named
 `GetUser` in document `123456` is at
