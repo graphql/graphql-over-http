@@ -104,16 +104,8 @@ time.
 
 # Endpoints
 
-A client starts with the base endpoint of a GraphQL service, such as `/graphql`.
-To request execution of an [ad hoc operation](#sec-Ad-hoc-operations), the
-client sends the GraphQL document to that endpoint. To request execution of a
-[persisted operation](#sec-Persisted-operations), the client sends its inputs to
-a URL that identifies an operation already known to the service.
-
-A _server_ MUST enable GraphQL requests to one or more GraphQL schemas.
-
-Each GraphQL schema a _server_ provides MUST be served via one or more
-endpoints.
+A _server_ MUST enable GraphQL requests to one or more GraphQL schemas; each
+GraphQL schema a server provides is served via one or more endpoints.
 
 The GraphQL schema available at a single endpoint MAY be different for different
 clients. For example, alpha testers or authenticated users may have access to a
@@ -125,8 +117,8 @@ SHOULD use the relevant `4xx` or `5xx` status code. This decision SHOULD NOT be
 based on the contents of a well-formed _GraphQL-over-HTTP request_.
 
 Note: The _server_ should not make authorization decisions based on any part of
-the _GraphQL request_; these decisions should be made by the _GraphQL schema_
-during
+the _GraphQL request_; these decisions should be made during GraphQL request
+validation or during
 [GraphQL's ExecuteRequest()](<https://spec.graphql.org/draft/#ExecuteRequest()>),
 allowing for a partial response to be generated.
 
@@ -137,9 +129,9 @@ requests.
 ## Base endpoint
 
 :: The _base endpoint_ is the entry point for a GraphQL service (for example,
-`/graphql`). A service MUST accept requests to execute ad hoc operations at its
-base endpoint, expose persisted operation endpoints beneath it, or support both.
-A client can use the base endpoint to
+`/graphql`). A service MUST either accept requests to execute an _ad hoc
+operation_ at its base endpoint, expose one or more _persisted operation
+endpoint_ beneath it, or both. A client can use the base endpoint to
 [learn which methods and features the service supports](#sec-Service-discovery).
 
 It is a common convention to end the path component of the URL with `/graphql`,
@@ -159,7 +151,7 @@ https://example.com/product/graphql
 
 ## Persisted operation endpoints
 
-Each persisted operation has a URL of the form
+Each _persisted operation_ has a URL of the form
 `<baseEndpoint>/operation/{documentId}/{operationName}`. For example, if the
 base endpoint is `https://example.com/product/graphql`, the operation named
 `GetUser` in document `123456` is at
